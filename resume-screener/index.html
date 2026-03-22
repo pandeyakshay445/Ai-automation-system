@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Screener | Shortlist Smarter</title>
+  <meta name="description" content="AI-powered resume screening system that scores, ranks, and evaluates candidates against a job description instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">ResumeAI</span>
+        <span class="logo-badge">Screener</span>
+      </div>
+      <p class="header-tagline">AI-powered candidate shortlisting engine</p>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ MAIN ═══════════════════ -->
+  <main class="app-main">
+
+    <!-- ── Step 1: INPUT PANEL ── -->
+    <section id="input-panel" class="panel">
+
+      <!-- JD Box -->
+      <div class="card jd-card">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <div>
+            <h2 class="card-title">Job Description</h2>
+            <p class="card-sub">Paste the full JD including responsibilities, skills & qualifications</p>
+          </div>
+        </div>
+        <textarea id="jd-input" class="textarea" rows="12"
+          placeholder="Paste your Job Description here…
+
+Example:
+We are looking for a Senior React Developer with 4+ years of experience...
+Required Skills: React, TypeScript, Node.js, REST APIs, AWS
+Education: B.Tech in Computer Science or related field"></textarea>
+      </div>
+
+      <!-- Resumes Box -->
+      <div class="card resumes-card">
+        <div class="card-header">
+          <span class="card-icon">👥</span>
+          <div>
+            <h2 class="card-title">Candidate Resumes</h2>
+            <p class="card-sub">Add multiple candidates — paste text or upload .txt / .pdf files</p>
+          </div>
+        </div>
+
+        <div id="candidates-container">
+          <!-- Candidate entries are injected here -->
+        </div>
+
+        <div class="add-candidate-row">
+          <button id="add-candidate-btn" class="btn btn-ghost" onclick="addCandidate()">
+            <span>＋</span> Add Candidate
+          </button>
+          <button id="upload-all-btn" class="btn btn-ghost" onclick="document.getElementById('bulk-upload').click()">
+            <span>📁</span> Bulk Upload Files
+          </button>
+          <input type="file" id="bulk-upload" multiple accept=".txt,.pdf" style="display:none" onchange="handleBulkUpload(event)" />
+        </div>
+      </div>
+
+      <!-- Screen Button -->
+      <div class="screen-action">
+        <button id="screen-btn" class="btn btn-primary" onclick="screenCandidates()">
+          <span class="btn-icon">⚡</span>
+          Screen Candidates
+        </button>
+        <p class="screen-hint">Scores, ranks, and analyses all candidates instantly</p>
+      </div>
+
+    </section>
+
+    <!-- ── Step 2: RESULTS PANEL ── -->
+    <section id="results-panel" class="panel hidden">
+
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Screening Results</h2>
+          <p id="results-subtitle" class="results-sub"></p>
+        </div>
+        <button class="btn btn-ghost" onclick="resetApp()">← New Screening</button>
+      </div>
+
+      <!-- Summary bar -->
+      <div id="summary-bar" class="summary-bar">
+        <div class="summary-item" id="sum-strong">
+          <span class="sum-count">0</span>
+          <span class="sum-label">Strong Fit</span>
+        </div>
+        <div class="summary-item" id="sum-moderate">
+          <span class="sum-count">0</span>
+          <span class="sum-label">Moderate Fit</span>
+        </div>
+        <div class="summary-item" id="sum-not">
+          <span class="sum-count">0</span>
+          <span class="sum-label">Not Fit</span>
+        </div>
+        <div class="summary-item">
+          <span class="sum-count" id="sum-total">0</span>
+          <span class="sum-label">Total Screened</span>
+        </div>
+      </div>
+
+      <!-- Candidate Cards -->
+      <div id="results-container" class="results-grid"></div>
+
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════ DETAIL MODAL ═══════════════════ -->
+  <div id="detail-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModalDirect()">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TOAST ═══════════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Boot: render 2 default candidate slots
+    document.addEventListener('DOMContentLoaded', () => {
+      addCandidate();
+      addCandidate();
+      addCandidate();
+    });
+  </script>
+</body>
+</html>
